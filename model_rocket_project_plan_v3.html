@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모형로켓 제작 프로젝트 계획서 v3</title>
+<style>
+:root {
+  --bg:       #0c0d10;
+  --bg2:      #13151a;
+  --bg3:      #1a1d25;
+  --border:   #252830;
+  --border2:  #2e3240;
+  --text:     #dde0ea;
+  --muted:    #6b7088;
+  --dim:      #3a3f52;
+  --white:    #f0f2f8;
+
+  --blue:     #5b8cff;
+  --blue-d:   #111e45;
+  --green:    #38d48a;
+  --green-d:  #0a2e1e;
+  --amber:    #f0a030;
+  --amber-d:  #2e1e00;
+  --coral:    #ff6060;
+  --coral-d:  #2e0f0f;
+  --purple:   #a07df0;
+  --purple-d: #1e1440;
+  --teal:     #30c8c0;
+  --teal-d:   #082820;
+
+  --r: 8px;
+  --font: system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.7; }
+
+/* ── 레이아웃 ── */
+.layout { display: flex; min-height: 100vh; }
+
+/* ── 사이드바 ── */
+.sidebar {
+  width: 220px; min-width: 220px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  padding: 28px 0 40px;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.sidebar-logo {
+  padding: 0 20px 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.sidebar-logo .s-title { font-size: 13px; font-weight: 700; color: var(--white); }
+.sidebar-logo .s-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.nav-group { margin-bottom: 4px; }
+.nav-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--dim);
+  padding: 8px 20px 4px;
+}
+.nav-item {
+  display: block; padding: 6px 20px;
+  font-size: 12px; color: var(--muted);
+  text-decoration: none; border-left: 2px solid transparent;
+  transition: all 0.15s;
+}
+.nav-item:hover { color: var(--text); background: var(--bg3); }
+.nav-item.active { color: var(--blue); border-left-color: var(--blue); background: var(--blue-d); }
+
+/* ── 메인 ── */
+.main { flex: 1; padding: 48px 52px 100px; max-width: 900px; }
+
+/* ── 섹션 헤딩 ── */
+.page-title {
+  font-size: 28px; font-weight: 700; color: var(--white);
+  letter-spacing: -0.02em; margin-bottom: 6px;
+}
+.page-title span { color: var(--blue); }
+.page-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.8; }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 48px; }
+.chip {
+  font-size: 11px; padding: 3px 10px; border-radius: 20px;
+  border: 1px solid var(--border2); color: var(--muted); background: var(--bg2);
+}
+
+/* ── 변경 이력 배지 ── */
+.change-badge {
+  background: var(--amber-d); border: 1px solid var(--amber);
+  color: var(--amber); font-size: 11px; font-weight: 700;
+  padding: 2px 8px; border-radius: 12px; display: inline-block; margin-bottom: 24px;
+}
+
+/* ── 섹션 ── */
+.section { margin-bottom: 60px; scroll-margin-top: 32px; }
+.sec-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+.sec-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted);
+}
+.sec-title { font-size: 18px; font-weight: 700; color: var(--white); }
+.sec-divider { flex: 1; height: 1px; background: var(--border); margin-left: 12px; }
+
+/* ── 목표 그리드 ── */
+.goal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.goal-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 16px 18px;
+}
+.goal-card .g-icon { font-size: 20px; margin-bottom: 8px; }
+.goal-card .g-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+.goal-card .g-val { font-size: 13px; color: var(--text); font-weight: 500; line-height: 1.5; }
+
+/* ── Phase 블록 ── */
+.phase-block { margin-bottom: 48px; }
+.phase-title-row {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+}
+.phase-badge {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+  padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+}
+.pb1 { background: var(--blue-d); color: var(--blue); }
+.pb2 { background: var(--green-d); color: var(--green); }
+.pb3 { background: var(--amber-d); color: var(--amber); }
+.pb4 { background: var(--coral-d); color: var(--coral); }
+
+.phase-name { font-size: 16px; font-weight: 700; color: var(--white); flex: 1; }
+.phase-period { font-size: 12px; color: var(--muted); }
+
+/* ── 카드 그리드 ── */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 14px 16px;
+}
+.card .c-name { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+.card .c-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.tag { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px; }
+.t-oss  { background: var(--green-d); color: var(--green); }
+.t-hw   { background: var(--amber-d); color: var(--amber); }
+.t-code { background: var(--blue-d);  color: var(--blue); }
+.t-warn { background: var(--coral-d); color: var(--coral); }
+.t-test { background: var(--teal-d);  color: var(--teal); }
+.t-pub  { background: var(--purple-d);color: var(--purple); }
+.t-new  { background: var(--blue-d);  color: var(--blue); font-size: 9px; padding: 1px 5px; border-radius: 4px; } /* v3 신규 표시 */
+
+.milestone {
+  font-size: 12px; color: var(--muted);
+  background: var(--bg3); border: 1px dashed var(--border2);
+  border-radius: var(--r); padding: 10px 14px; line-height: 1.7;
+}
+.milestone strong { color: var(--text); }
+
+/* ── 테스트 테이블 ── */
+.test-block { margin-bottom: 32px; }
+.test-block-title {
+  font-size: 13px; font-weight: 700; color: var(--white);
+  margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.test-block-title::before {
+  content: ''; display: inline-block;
+  width: 3px; height: 14px; border-radius: 2px;
+  background: var(--teal);
+}
+
+.test-table { width: 100%; border-collapse: collapse; }
+.test-table thead tr { border-bottom: 1px solid var(--border2); }
+.test-table th {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--dim);
+  padding: 0 12px 8px 0; text-align: left; white-space: nowrap;
+}
+.test-table td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px; color: var(--muted);
+  vertical-align: top; line-height: 1.6;
+}
+.test-table tr:last-child td { border-bottom: none; }
+.test-table td:first-child { color: var(--text); font-weight: 500; min-width: 120px; }
+.test-table td.pass { color: var(--green); font-size: 11px; font-weight: 600; }
+.test-table td.fail { color: var(--coral); font-size: 11px; font-weight: 600; }
+
+/* ── 도구 행 ── */
+.tool-row {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+.tool-row:last-child { border-bottom: none; }
+.tool-row .t-name { font-size: 13px; font-weight: 600; color: var(--white); min-width: 130px; }
+.tool-row .t-desc { font-size: 12px; color: var(--muted); flex: 1; line-height: 1.6; }
+.tool-row .t-price { font-size: 11px; white-space: nowrap; }
+
+/* ── Claude 협업 ── */
+.collab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.collab-card { border-radius: var(--r); padding: 16px 18px; border: 1px solid; }
+.c-can  { background: var(--green-d); border-color: #1a4a30; }
+.c-cant { background: var(--bg2);     border-color: var(--border); }
+.collab-card .cl { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+.c-can .cl  { color: var(--green); }
+.c-cant .cl { color: var(--muted); }
+.collab-card ul { list-style: none; }
+.collab-card ul li {
+  font-size: 12px; color: var(--muted);
+  padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: flex; gap: 8px; align-items: baseline; line-height: 1.5;
+}
+.collab-card ul li:last-child { border-bottom: none; }
+.c-can  ul li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+.c-cant ul li::before { content: '✕'; color: var(--dim); flex-shrink: 0; }
+
+/* ── 비용 ── */
+.cost-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.cost-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 14px 16px;
+}
+.cost-card .cc-name { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.cost-card .cc-val  { font-size: 18px; font-weight: 700; color: var(--amber); }
+.cost-card .cc-desc { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+
+/* ── 경고 박스 ── */
+.warn-box {
+  background: var(--coral-d); border: 1px solid #4a1515;
+  border-radius: var(--r); padding: 14px 18px;
+  font-size: 12px; color: #ffaaaa; line-height: 1.8;
+}
+.warn-box strong { color: var(--coral); }
+
+/* ── 체크리스트 표 ── */
+.checklist-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.checklist-table th {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  color: var(--dim); text-align: left; padding: 0 8px 6px 0; border-bottom: 1px solid var(--border2);
+}
+.checklist-table td {
+  font-size: 12px; color: var(--muted); padding: 8px 8px 8px 0;
+  border-bottom: 1px solid var(--border); vertical-align: top;
+}
+.checklist-table tr:last-child td { border-bottom: none; }
+
+/* ── 다음 논의 ── */
+.next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.next-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 14px 16px;
+  font-size: 12px; color: var(--muted); line-height: 1.6;
+}
+.next-card strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 13px; }
+
+/* ── 버전 배지 ── */
+.v-badge {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 10px;
+  background: var(--blue-d); color: var(--blue);
+  margin-left: 8px; vertical-align: middle;
+}
+
+/* ── 푸터 ── */
+.footer { font-size: 11px; color: var(--dim); text-align: center; padding-top: 32px; border-top: 1px solid var(--border); }
+
+@media (max-width: 700px) {
+  .sidebar { display: none; }
+  .main { padding: 24px 20px 60px; }
+  .goal-grid { grid-template-columns: 1fr 1fr; }
+  .collab-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ── 사이드바 ── -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="s-title">🚀 모형로켓 프로젝트</div>
+    <div class="s-sub">1인 취미 · 오픈소스 기반</div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-label">개요</div>
+    <a class="nav-item" href="#overview">프로젝트 목표</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-label">개발 단계</div>
+    <a class="nav-item" href="#phase1">Phase 1 · 환경 구축</a>
+    <a class="nav-item" href="#phase2">Phase 2 · 설계 확정</a>
+    <a class="nav-item" href="#phase3">Phase 3 · 시제품 제작</a>
+    <a class="nav-item" href="#phase4">Phase 4 · 발사 운용</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-label">검증</div>
+    <a class="nav-item" href="#tests">단품 테스트 계획</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-label">참고</div>
+    <a class="nav-item" href="#tools">오픈소스 도구</a>
+    <a class="nav-item" href="#claude">Claude 협업 범위</a>
+    <a class="nav-item" href="#cost">예상 비용</a>
+    <a class="nav-item" href="#legal">법규 사항</a>
+    <a class="nav-item" href="#next">다음 논의 주제</a>
+  </div>
+</nav>
+
+<!-- ── 메인 ── -->
+<main class="main">
+
+  <div class="page-title">100cm 모형로켓 <span>제작 계획서</span> <span class="v-badge">v3</span></div>
+  <div class="page-sub">
+    시뮬레이션 → 설계 → 제작 → 단품 테스트 → 통합 테스트 → 발사까지,<br>
+    1인이 오픈소스 도구와 Claude AI의 도움으로 단계적으로 완성하는 로드맵.
+  </div>
+  <div class="chip-row">
+    <span class="chip">👤 1인 개발</span>
+    <span class="chip">📏 목표 100cm급</span>
+    <span class="chip">💻 윈도우 PC 1대</span>
+    <span class="chip">🆓 오픈소스 우선</span>
+    <span class="chip">🖨 3D 프린터 Phase2 도입</span>
+    <span class="chip">🧪 단품 테스트 포함</span>
+    <span class="chip">🔄 듀얼 디플로이먼트</span>
+    <span class="chip">📡 칼만 필터 적용</span>
+  </div>
+
+  <div class="change-badge">🆕 v3 변경사항: 3D 프린터 조기 도입, 이중 전개 메커니즘 설계, 내열 추력 지그, 진동 테스트·칼만 필터, D-14 법규 체크리스트</div>
+
+  <!-- ── 목표 ── -->
+  <div class="section" id="overview">
+    <div class="sec-header">
+      <span class="sec-label">개요</span>
+      <span class="sec-title">프로젝트 목표</span>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="goal-grid">
+      <div class="goal-card"><div class="g-icon">🚀</div><div class="g-label">로켓 본체</div><div class="g-val">100cm 크기, 실제 비행 가능한 모형로켓 제작</div></div>
+      <div class="goal-card"><div class="g-icon">📡</div><div class="g-label">관제 시스템</div><div class="g-val">실시간 고도·GPS 수신, 비행 데이터 로깅</div></div>
+      <div class="goal-card"><div class="g-icon">🪂</div><div class="g-label">낙하산 회수</div><div class="g-val">지정 고도에서 자동 전개, 안전 회수</div></div>
+      <div class="goal-card"><div class="g-icon">🔧</div><div class="g-label">발사대</div><div class="g-val">조립·분해 가능, 반복 발사 가능한 구조</div></div>
+      <div class="goal-card"><div class="g-icon">💻</div><div class="g-label">시뮬레이션 우선</div><div class="g-val">실물 제작 전 물리 기반 시뮬레이션으로 비용·시간 절감</div></div>
+      <div class="goal-card"><div class="g-icon">🧪</div><div class="g-label">단계별 검증</div><div class="g-val">각 부품·계통 단품 테스트 후 통합 진행</div></div>
+    </div>
+  </div>
+
+  <!-- ── Phase 1 ── -->
+  <div class="section" id="phase1">
+    <div class="sec-header">
+      <span class="sec-label">개발 단계</span>
+      <span class="sec-title">Phase 1</span>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-title-row">
+        <span class="phase-badge pb1">기초 학습 & 도구 환경 구축</span>
+        <span class="phase-period">예상 1~2개월</span>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="c-name">로켓 이론 학습</div>
+          <div class="c-desc">공기역학 기초, 추진체 원리, 안정성 계수(CP/CG), 낙하산 회수 메커니즘</div>
+          <div class="tags"><span class="tag t-pub">이론</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">OpenRocket 설치·실습</div>
+          <div class="c-desc">물리 엔진 기반 비행 시뮬레이터. 단순 애니메이션이 아닌 수치 검증 가능</div>
+          <div class="tags"><span class="tag t-oss">오픈소스 무료</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">FreeCAD 설치·실습</div>
+          <div class="c-desc">파라메트릭 3D 모델링. Python 스크립트로 자동 모델링 가능</div>
+          <div class="tags"><span class="tag t-oss">오픈소스 무료</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">Arduino IDE + Python 환경</div>
+          <div class="c-desc">펌웨어 개발(Arduino) 및 관제 시스템 스크립트(Python) 개발 환경 구성</div>
+          <div class="tags"><span class="tag t-code">개발 환경</span></div>
+        </div>
+      </div>
+      <div class="milestone">🎯 <strong>Phase 1 완료 기준:</strong> OpenRocket으로 가상 로켓 1기 시뮬레이션 성공 + 4가지 도구 설치 및 기본 사용법 습득</div>
+    </div>
+  </div>
+
+  <!-- ── Phase 2 ── -->
+  <div class="section" id="phase2">
+    <div class="sec-header">
+      <span class="sec-label">개발 단계</span>
+      <span class="sec-title">Phase 2</span>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-title-row">
+        <span class="phase-badge pb2">시뮬레이션 심화 & 전체 설계 확정</span>
+        <span class="phase-period">예상 1~2개월</span>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="c-name">🖨 3D 프린터 도입 <span class="t-new">시기 조정</span></div>
+          <div class="c-desc">Bambu Lab A1 Mini 또는 Creality 계열 (20~60만원). Phase 2 초에 도입해 PETG/ASA 재료 수축률 숙달 및 테스트 지그 출력까지 대비</div>
+          <div class="tags"><span class="tag t-hw">하드웨어 구매</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">비행 궤도 시뮬레이션</div>
+          <div class="c-desc">엔진 선택, CG/CP 검증, 안정성 계수 1.0 이상 확인, 낙하산 전개 고도 설정</div>
+          <div class="tags"><span class="tag t-oss">OpenRocket</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">로켓 동체 3D 설계</div>
+          <div class="c-desc">노즈콘, 에어프레임, 핀, 낙하산 베이, 모터 마운트, 가이드 러그 전 부품 설계</div>
+          <div class="tags"><span class="tag t-oss">FreeCAD</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">발사대 3D 설계</div>
+          <div class="c-desc">베이스 다리, 런치 로드 브래킷, 블래스트 디플렉터, 로켓 클립 설계. 조립·분해 구조 확정</div>
+          <div class="tags"><span class="tag t-oss">FreeCAD</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">전자장치 회로 설계</div>
+          <div class="c-desc">고도계(BMP280), GPS(u-blox), 낙하산 서보, 점화 릴레이 회로 설계 및 검증</div>
+          <div class="tags"><span class="tag t-oss">Fritzing / KiCad</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">🔥 추력 측정 지그 설계 (내열) <span class="t-new">보강</span></div>
+          <div class="c-desc">엔진 추력 테스트 지그. 노즐 접촉부는 2mm 알루미늄 플레이트, 프레임은 3D 프린팅하는 하이브리드 구조로 200~300°C 배기가스 견딤</div>
+          <div class="tags"><span class="tag t-test">테스트 준비</span><span class="tag t-hw">알루미늄 가공</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">🪂 듀얼 디플로이먼트 설계 <span class="t-new">신규</span></div>
+          <div class="c-desc">서보로 걸쇠(Latch)만 해제하고, 압축 스프링 또는 소형 전자 점화(화약)로 노즈콘을 강제 분리하는 이중 전개 메커니즘 설계</div>
+          <div class="tags"><span class="tag t-test">안전 분리</span><span class="tag t-warn">화약 사용 시 주의</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">테스트 계획서 작성</div>
+          <div class="c-desc">각 부품별 테스트 항목, 합격 기준, 측정 방법, 결과 양식 사전 정의</div>
+          <div class="tags"><span class="tag t-test">테스트 준비</span></div>
+        </div>
+      </div>
+      <div class="milestone">🎯 <strong>Phase 2 완료 기준:</strong> 전체 부품 3D 설계 파일 완성 + 시뮬레이션 안정성 검증 통과 + 이중 전개·내열 지그 설계 완료 + 테스트 계획서 완성</div>
+    </div>
+  </div>
+
+  <!-- ── Phase 3 ── -->
+  <div class="section" id="phase3">
+    <div class="sec-header">
+      <span class="sec-label">개발 단계</span>
+      <span class="sec-title">Phase 3</span>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-title-row">
+        <span class="phase-badge pb3">시제품 제작 & 단품 테스트</span>
+        <span class="phase-period">예상 2~3개월</span>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="c-name">3D 프린팅 출력·조립</div>
+          <div class="c-desc">Phase 2에서 도입한 프린터로 파트별 출력 → 에폭시 접합 → 무게 실측 → OpenRocket 수치와 비교·보정</div>
+          <div class="tags"><span class="tag t-hw">3D 프린팅</span><span class="tag t-test">무게 검증</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">발사대 제작</div>
+          <div class="c-desc">알루미늄 프로파일 다리 + 3D 프린팅 브래킷 + 스테인리스 런치 로드 + 블래스트 디플렉터 조립</div>
+          <div class="tags"><span class="tag t-hw">구매+출력 조합</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">전자장치 조립 (칼만 필터) <span class="t-new">보강</span></div>
+          <div class="c-desc">Arduino + GPS + 고도계 + 서보 조립 → 펌웨어 업로드. BMP280 지연 보상용 칼만 필터 탑재, 진동 노이즈 대책 적용</div>
+          <div class="tags"><span class="tag t-hw">전자 부품</span><span class="tag t-code">Arduino</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">점화 시스템 조립</div>
+          <div class="c-desc">9V 배터리 + 릴레이 모듈 + 15m 전선 + 안전 핀 스위치 + 점화 버튼 박스 구성</div>
+          <div class="tags"><span class="tag t-hw">전자 부품</span><span class="tag t-warn">안전 필수</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">각 계통 단품 테스트</div>
+          <div class="c-desc">엔진 추력, 구조 강도, 전자장치, 낙하산, 발사대, 관제 통신 — 계통별 순차 검증</div>
+          <div class="tags"><span class="tag t-test">핵심 단계</span></div>
+        </div>
+      </div>
+      <div class="milestone">🎯 <strong>Phase 3 완료 기준:</strong> 전체 단품 테스트 합격 + 낙하산 지상 전개 성공 + 관제 시스템 수신 확인 + 칼만 필터 고도 정확도 ±2m 이내</div>
+    </div>
+  </div>
+
+  <!-- ── Phase 4 ── -->
+  <div class="section" id="phase4">
+    <div class="sec-header">
+      <span class="sec-label">개발 단계</span>
+      <span class="sec-title">Phase 4</span>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-title-row">
+        <span class="phase-badge pb4">통합 테스트 & 시험 발사</span>
+        <span class="phase-period">예상 1~2개월</span>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="c-name">전체 통합 조립 점검</div>
+          <div class="c-desc">무게중심(CG) 실측 vs OpenRocket 비교, 유격·결합 상태 확인, 비행 전 드라이런</div>
+          <div class="tags"><span class="tag t-test">통합 점검</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">지상 관제 시스템 구축</div>
+          <div class="c-desc">PC에서 실시간 고도·GPS 수신, 비행 데이터 CSV 로깅, 간이 대시보드</div>
+          <div class="tags"><span class="tag t-code">Python</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">⚠ 법규 확인 + D-14 체크리스트 <span class="t-new">강화</span></div>
+          <div class="c-desc">항공안전법 모형로켓 발사 신고/허가. 총 추진력 기준, 발사 장소 비행금지구역 확인. 발사 2주 전 지자체·군부대·경찰서 사전 협의 완료</div>
+          <div class="tags"><span class="tag t-warn">발사 전 필수</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">소형 엔진 시험 발사</div>
+          <div class="c-desc">A급 → B급 순으로 단계적 발사. 매 발사 후 비행 데이터 분석 및 설계 피드백</div>
+          <div class="tags"><span class="tag t-hw">실발사</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">낙하산 회수 검증</div>
+          <div class="c-desc">GPS 위치 추적으로 회수. 하강 속도 5m/s 이하 확인. 회수 후 부품 손상 점검</div>
+          <div class="tags"><span class="tag t-test">회수 검증</span></div>
+        </div>
+        <div class="card">
+          <div class="c-name">데이터 분석 & 개선</div>
+          <div class="c-desc">실측 비행 데이터 vs 시뮬레이션 비교. 차이 원인 분석 후 다음 버전에 반영</div>
+          <div class="tags"><span class="tag t-code">분석</span></div>
+        </div>
+      </div>
+      <div class="milestone">🚀 <strong>최종 목표:</strong> 100cm 로켓 발사 성공 + 낙하산 회수 성공 + 비행 데이터 로깅 완료</div>
+    </div>
+  </div>
+
+  <!-- ── 단품 테스트 계획 ── -->
+  <div class="section" id="tests">
+    <div class="sec-header">
+      <span class="sec-label">검증</span>
+      <span class="sec-title">단품 테스트 계획 (v3 개선 반영)</span>
+      <div class="sec-divider"></div>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:24px; line-height:1.8;">
+      각 계통을 로켓에 통합하기 <strong style="color:var(--text)">전에</strong> 단독으로 검증합니다.
+      테스트 미통과 시 원인 분석 → 설계 수정 → 재테스트 사이클을 반복합니다.
+    </p>
+
+    <!-- 1. 엔진 추력 -->
+    <div class="test-block">
+      <div class="test-block-title">① 엔진 추력 테스트 <span class="t-new">내열 지그 적용</span></div>
+      <table class="test-table">
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>목적</td><td>상용 모터의 실제 추력 곡선 측정. OpenRocket 입력값과 비교해 시뮬레이션 정확도 보정</td></tr>
+          <tr><td>측정 장비</td><td>로드셀(1~5kg 범위) + HX711 앰프 모듈 + Arduino + PC 시리얼 로깅. 지그의 노즐 접촉부는 2mm 알루미늄 플레이트 사용(내열)</td></tr>
+          <tr><td>측정 항목</td><td>최대 추력(N), 평균 추력(N), 총 연소 시간(s), 총 충격량(N·s), 추력 곡선(시간별)</td></tr>
+          <tr><td>합격 기준</td><td>제조사 스펙 대비 ±15% 이내. 추력 곡선 형태가 카탈로그와 유사, 테스트 후 알루미늄 플레이트 변형 없음</td></tr>
+          <tr><td>결과 활용</td><td>실측 추력 곡선을 OpenRocket에 커스텀 모터로 입력 → 시뮬레이션 재검증</td></tr>
+          <tr><td>미통과 시</td><td>다른 로트 모터로 재측정. 편차 원인(보관 상태, 습도) 기록. 3회 이상 실패 시 모터 제조사 변경 검토</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 2. 구조 강도 -->
+    <div class="test-block">
+      <div class="test-block-title">② 구조·소재 테스트</div>
+      <table class="test-table">
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>에어프레임 강도</td><td>동체에 예상 가속도(최대 10G) 상당의 하중 추 매달기. 변형·균열 없으면 합격</td></tr>
+          <tr><td>핀 접합부</td><td>에폭시 경화 48시간 후 핀에 비틀림·측면 하중 인가. 탈착 없으면 합격</td></tr>
+          <tr><td>노즈콘 분리</td><td>듀얼 디플로이먼트 메커니즘(걸쇠 해제 + 스프링/화약)으로 노즈콘이 설정 조건에서 분리되는지 지상 반복 테스트 (10회 이상)</td></tr>
+          <tr><td>내열 테스트</td><td>PETG/ASA 부품을 열풍기로 엔진 근처 예상 온도(70~100°C) 노출. 변형 여부 확인</td></tr>
+          <tr><td>합격 기준</td><td>각 테스트에서 육안 변형·균열·탈착 없음</td></tr>
+          <tr><td>미통과 시</td><td>접합부 보강(에폭시 추가), 소재 변경(PETG→ASA), 벽 두께 증가, 스프링 장력 조정 등</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 3. 전자장치 -->
+    <div class="test-block">
+      <div class="test-block-title">③ 전자장치 테스트 <span class="t-new">진동·칼만 필터 추가</span></div>
+      <table class="test-table">
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>고도계 정확도</td><td>BMP280을 알려진 고도 장소에서 측정. 칼만 필터 적용 후 실제 고도와 오차 ±2m 이내 확인</td></tr>
+          <tr><td>GPS 정확도</td><td>정지 상태 10분간 위치 로깅. 위성 수 6개 이상, 위치 오차 ±10m 이내</td></tr>
+          <tr><td>낙하산 서보 타이밍</td><td>고도계 트리거 신호에서 서보 작동까지 지연 시간 측정. 0.5초 이내 합격</td></tr>
+          <tr><td>배터리 수명</td><td>완충 후 전체 회로 작동 상태로 시간 측정. 비행 예상 시간(10분)의 3배 이상 지속</td></tr>
+          <tr><td>진동 내성 (통신 오류율) <span class="t-new">신규</span></td><td>전자장치 조립체를 진동 테이블(또는 드릴 진동) 노출 후 I2C 통신 오류율 측정. 오류율 1% 이하 합격</td></tr>
+          <tr><td>미통과 시</td><td>센서 교체, 배선 재검토, 커패시터 추가(노이즈 대책), 브래킷 완충재 추가, 칼만 필터 파라미터 재튜닝</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4. 낙하산 -->
+    <div class="test-block">
+      <div class="test-block-title">④ 낙하산·회수 계통 테스트 (듀얼 디플로이먼트)</div>
+      <table class="test-table">
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>낙하산 전개 테스트</td><td>지상에서 서보로 걸쇠 해제 → 스프링/화약으로 노즈콘 분리 → 낙하산 전개 순서 10회 반복. 100% 성공 합격</td></tr>
+          <tr><td>하강 속도 테스트</td><td>낙하산 펼친 상태로 로켓 실물 무게 추 달아 2층 이상 높이에서 낙하. 하강 속도 5m/s 이하 합격</td></tr>
+          <tr><td>줄 강도 테스트</td><td>낙하산 슬링 라인에 로켓 무게 × 5배 하중 30초 인가. 끊어짐·이음부 탈착 없으면 합격</td></tr>
+          <tr><td>접힘 재현성</td><td>동일한 방식으로 낙하산 접은 후 전개 성공률 확인. 95% 이상 합격</td></tr>
+          <tr><td>미통과 시</td><td>낙하산 크기 조정(더 크게), 전개 스프링 장력 조정, 낙하산 접기 방식 변경</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 5. 발사대 -->
+    <div class="test-block">
+      <div class="test-block-title">⑤ 발사대 계통 테스트</div>
+      <table class="test-table">
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>구조 안정성</td><td>로켓 무게 × 3배 하중을 런치 로드 상단에 인가. 기울어짐·휨 없으면 합격</td></tr>
+          <tr><td>수직도 재현성</td><td>조립·분해 5회 반복 후 매번 수직도 측정(스마트폰 수준기). 오차 ±2° 이내 합격</td></tr>
+          <tr><td>내열 디플렉터</td><td>소형 엔진 1발 사용 후 블래스트 디플렉터 변형·용융 여부 확인. 이상 없으면 합격</td></tr>
+          <tr><td>점화 시스템</td><td>더미 이그나이터(저항으로 대체)로 10회 점화 테스트. 불발 없으면 합격</td></tr>
+          <tr><td>조립 시간</td><td>현장 전체 조립 시간 측정. 목표: 10분 이내</td></tr>
+          <tr><td>미통과 시</td><td>다리 각도 조정, 브래킷 재설계, 디플렉터 소재 변경(알루미늄→스테인리스), 점화 회로 재검토</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 6. 관제 통신 -->
+    <div class="test-block">
+      <div class="test-block-title">⑥ 관제 시스템·통신 테스트</div>
+      <table class="test-table">
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>통신 거리</td><td>야외에서 거리별(50m/100m/200m/500m) 수신 성공률 측정. 500m 이상에서 95% 이상 합격</td></tr>
+          <tr><td>데이터 지연</td><td>센서 측정 → PC 수신까지 지연 시간. 1초 이내 합격</td></tr>
+          <tr><td>데이터 무결성</td><td>수신 데이터 누락·오류율. 1% 이하 합격</td></tr>
+          <tr><td>로깅 확인</td><td>비행 시뮬레이션(지상) 후 CSV 파일로 고도·GPS·시간 정상 저장 확인</td></tr>
+          <tr><td>미통과 시</td><td>안테나 위치 변경, 무선 모듈 교체(출력 더 높은 모델), 통신 프로토콜 최적화</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 7. 통합 -->
+    <div class="test-block">
+      <div class="test-block-title">⑦ 통합 테스트 (발사 직전)</div>
+      <table class="test-table">
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>무게중심(CG) 실측</td><td>완조립 상태에서 CG 위치 측정 → OpenRocket 값과 비교. 차이 5% 이내 합격</td></tr>
+          <tr><td>전체 드라이런</td><td>모터 없이 발사 절차 전체 시뮬레이션. 체크리스트 100% 완료 합격</td></tr>
+          <tr><td>통신 연결 확인</td><td>발사대 세팅 완료 상태에서 관제 시스템 수신 확인</td></tr>
+          <tr><td>비행 전 체크리스트</td><td>낙하산 접힘 상태, 이그나이터 저항값, 배터리 잔량, 안전 핀 확인 등 항목별 서명</td></tr>
+          <tr><td>미통과 시</td><td>해당 항목 재점검. 통합 테스트 미통과 시 발사 금지 — 단품 테스트부터 재확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── 오픈소스 도구 ── -->
+  <div class="section" id="tools">
+    <div class="sec-header">
+      <span class="sec-label">참고</span>
+      <span class="sec-title">오픈소스 도구 목록</span>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="tool-row">
+      <div class="t-name">OpenRocket</div>
+      <div class="t-desc">모형로켓 전용 물리 시뮬레이터. 비행 궤적·안정성·낙하산 전개 고도 수치 검증. 커스텀 모터 추력 곡선 입력 가능</div>
+      <span class="tag t-oss t-price">무료</span>
+    </div>
+    <div class="tool-row">
+      <div class="t-name">FreeCAD</div>
+      <div class="t-desc">파라메트릭 3D 모델링. 로켓 부품·발사대 설계. Python 스크립트로 자동 모델링 → STL 내보내기</div>
+      <span class="tag t-oss">무료</span>
+    </div>
+    <div class="tool-row">
+      <div class="t-name">Arduino IDE</div>
+      <div class="t-desc">고도계·GPS·서보·점화 릴레이 펌웨어 개발. HX711 로드셀 로깅 스크립트 포함. 칼만 필터 라이브러리 적용 가능</div>
+      <span class="tag t-oss">무료</span>
+    </div>
+    <div class="tool-row">
+      <div class="t-name">Fritzing / KiCad</div>
+      <div class="t-desc">전자장치 회로도 설계. Fritzing은 초보자 친화적, KiCad는 PCB 제조용 거버 파일 출력 가능</div>
+      <span class="tag t-oss">무료</span>
+    </div>
+    <div class="tool-row">
+      <div class="t-name">Python + pyserial</div>
+      <div class="t-desc">지상 관제 시스템. 실시간 텔레메트리 수신·CSV 로깅·간이 대시보드. 추력 측정 데이터 시각화도 가능</div>
+      <span class="tag t-oss">무료</span>
+    </div>
+    <div class="tool-row">
+      <div class="t-name">Bambu Studio / Cura</div>
+      <div class="t-desc">3D 프린터 슬라이서 소프트웨어. 출력 설정(적층 두께, 채움률, 서포트) 최적화</div>
+      <span class="tag t-oss">무료</span>
+    </div>
+  </div>
+
+  <!-- ── Claude 협업 ── -->
+  <div class="section" id="claude">
+    <div class="sec-header">
+      <span class="sec-label">참고</span>
+      <span class="sec-title">Claude AI 협업 범위</span>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="collab-row">
+      <div class="collab-card c-can">
+        <div class="cl">직접 만들어드릴 수 있음</div>
+        <ul>
+          <li>OpenRocket .ork 설계 파일 (여러분은 파일만 열면 됨)</li>
+          <li>FreeCAD Python 스크립트 (붙여넣으면 3D 부품 자동 생성)</li>
+          <li>Arduino 펌웨어 전체 코드 (칼만 필터, 듀얼 디플로이먼트 로직 포함)</li>
+          <li>Python 관제 시스템·데이터 로깅 코드</li>
+          <li>추력 측정 데이터 수집·시각화 스크립트</li>
+          <li>회로도 설계 가이드 및 부품 리스트</li>
+          <li>내열 추력 지그 알루미늄 가공 치수 도면</li>
+          <li>각 테스트 결과 기록 양식 (엑셀/CSV)</li>
+          <li>발사 전 체크리스트 문서 + D-14 법적 협의 타임라인</li>
+        </ul>
+      </div>
+      <div class="collab-card c-cant">
+        <div class="cl">직접 할 수 없음</div>
+        <ul>
+          <li>여러분 PC에서 GUI 프로그램 직접 조작</li>
+          <li>화면을 실시간으로 보며 제어</li>
+          <li>실물 부품 조립·납땜</li>
+          <li>추력 테스트 현장 운영</li>
+          <li>실제 발사 현장 운영</li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-top:12px; line-height:1.8;">
+      → 여러분이 하셔야 할 부분: <strong style="color:var(--text)">프로그램 설치, 파일 열기, 코드 복사·붙여넣기, 실물 조립, 테스트 현장 운영</strong>.
+      설계·코드·수치 계산·문서는 Claude가 만들어드립니다.
+    </p>
+  </div>
+
+  <!-- ── 예상 비용 ── -->
+  <div class="section" id="cost">
+    <div class="sec-header">
+      <span class="sec-label">참고</span>
+      <span class="sec-title">예상 비용 (v3: 프린터 조기 구매 반영)</span>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="cost-grid">
+      <div class="cost-card"><div class="cc-name">3D 프린터 (Phase 2)</div><div class="cc-val">20~60만원</div><div class="cc-desc">Bambu Lab A1 Mini 또는 Creality 계열</div></div>
+      <div class="cost-card"><div class="cc-name">전자 부품</div><div class="cc-val">5~10만원</div><div class="cc-desc">Arduino, GPS, 고도계, 서보, 무선 모듈 등</div></div>
+      <div class="cost-card"><div class="cc-name">발사대 재료</div><div class="cc-val">5~11만원</div><div class="cc-desc">알루미늄 프로파일, 스테인리스 봉, 금속판, 볼트류</div></div>
+      <div class="cost-card"><div class="cc-name">로켓 재료</div><div class="cc-val">3~7만원</div><div class="cc-desc">필라멘트(PETG/ASA), 에폭시, 낙하산 원단</div></div>
+      <div class="cost-card"><div class="cc-name">추력 측정 장비</div><div class="cc-val">1~3만원</div><div class="cc-desc">로드셀 + HX711 모듈 + 알루미늄 플레이트 가공비 포함</div></div>
+      <div class="cost-card"><div class="cc-name">상용 모터</div><div class="cc-val">1~5만원/회</div><div class="cc-desc">Estes A~C급. 발사마다 소모품 교체</div></div>
+    </div>
+  </div>
+
+  <!-- ── 법규 ── -->
+  <div class="section" id="legal">
+    <div class="sec-header">
+      <span class="sec-label">참고</span>
+      <span class="sec-title">법규 사항 & D-14 체크리스트</span>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="warn-box">
+      <strong>⚠ 발사 전 반드시 확인해야 합니다.</strong><br>
+      국내 모형로켓 발사는 항공안전법 적용 대상입니다. 총 추진력(총충격량) 기준에 따라 신고 또는 허가가 필요할 수 있어요.
+      발사 장소도 비행금지구역·관제권 여부를 사전 확인해야 합니다.<br><br>
+      → <strong>국토교통부 항공정책과</strong> 또는 <strong>한국모형항공협회</strong>에 문의 권장.
+      A~B급 소형 엔진부터 시작하면 규제 부담이 상대적으로 낮습니다.
+    </div>
+
+    <div style="margin-top:28px;">
+      <div class="test-block-title" style="margin-bottom:8px;">📋 발사 D-14 법적 협의 체크리스트 <span class="t-new">v3 신설</span></div>
+      <table class="checklist-table">
+        <thead><tr><th>완료</th><th>기한</th><th>항목</th></tr></thead>
+        <tbody>
+          <tr><td>☐</td><td>D-14</td><td>발사 예정지 관할 지자체(시·군·구) 사전 통보 및 협의</td></tr>
+          <tr><td>☐</td><td>D-14</td><td>관할 군부대(공군/육군) 비행금지구역 해당 여부 확인 및 협조 요청</td></tr>
+          <tr><td>☐</td><td>D-14</td><td>관할 경찰서에 발사 일정·위치 사전 공유</td></tr>
+          <tr><td>☐</td><td>D-10</td><td>국토교통부 항공정책과 또는 한국모형항공협회에 최종 신고/허가 접수</td></tr>
+          <tr><td>☐</td><td>D-7</td><td>발사 현장 답사 (장애물, 인근 인가 거리, 통신 간섭 여부 확인)</td></tr>
+          <tr><td>☐</td><td>D-1</td><td>일기예보 확인 (풍속 5m/s 이하, 강수 없음) 및 최종 발사 가능 판단</td></tr>
+          <tr><td>☐</td><td>D-Day</td><td>발사 전 안전 브리핑, 통제 구역 설정, 소화기·구급키트 배치</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── 다음 논의 ── -->
+  <div class="section" id="next">
+    <div class="sec-header">
+      <span class="sec-label">참고</span>
+      <span class="sec-title">다음에 논의할 내용</span>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="next-grid">
+      <div class="next-card"><strong>로켓 동체 규격 결정</strong>직경, 길이 비율, 핀 형태, 무게 목표치 결정</div>
+      <div class="next-card"><strong>엔진 선택</strong>Estes 모터 라인업 중 100cm 로켓에 맞는 출력 선택</div>
+      <div class="next-card"><strong>OpenRocket 설계 파일</strong>기본 설계값으로 .ork 파일 생성 → 바로 시뮬레이션 가능</div>
+      <div class="next-card"><strong>추력 측정 지그 설계</strong>내열 알루미늄 플레이트 포함 지그 상세 설계 및 가공 치수</div>
+      <div class="next-card"><strong>듀얼 디플로이먼트 상세 설계</strong>걸쇠·스프링·점화 방식 결정 및 FreeCAD 모델링</div>
+      <div class="next-card"><strong>전자장치 부품 선정</strong>고도계·GPS·무선 모듈 구체적 모델 확정, 칼만 필터 적용 회로 설계</div>
+      <div class="next-card"><strong>테스트 결과 기록 양식</strong>각 계통별 테스트 시트 (Excel/CSV 형식) + D-14 체크리스트 템플릿</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    모형로켓 제작 프로젝트 계획서 v3 · Claude AI와 함께 작성 · 2025<br>
+    <span style="margin-top:4px; display:block;">단품 테스트 계획 포함 · v3 주요 개선: 듀얼 디플로이먼트, 내열 지그, 칼만 필터, 진동 테스트, 법적 D-14 체크리스트</span>
+  </div>
+
+</main>
+</div>
+
+<script>
+  // 사이드바 활성 항목 처리
+  const sections = document.querySelectorAll('.section[id]');
+  const navItems = document.querySelectorAll('.nav-item');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navItems.forEach(n => n.classList.remove('active'));
+        const active = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
